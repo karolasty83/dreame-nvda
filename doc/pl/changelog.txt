@@ -1,0 +1,16 @@
+1.0.0
+- Pierwsze stabilne wydanie dodatku Dreame dla NVDA. Funkcje pozostają takie jak w 0.33.10.
+
+Najważniejsze zmiany od 0.32.0 do 0.33.10
+
+- Dodano obsługę L10s Ultra i poprawiono uruchamianie sprzątania wybranych pomieszczeń.
+- Przywrócono dostęp do ustawień podczas oczekiwania na ładowanie poza szczytem.
+- Dodano edycję zadań harmonogramu i uporządkowano przyciski na liście zadań.
+- Dodano przycisk Zlokalizuj robota ze skrótem Ctrl+L.
+- Dodano oznaczenia online i offline na liście robotów.
+- Dodano zapamiętywanie zaszyfrowanego tokena, ponowne używanie go przy logowaniu i diagnostykę połączenia.
+- Dodano ręczne czyszczenie podstawy stacji dla obsługiwanych modeli.
+- Dodano właściwości podłogi w Mapach, z wyborem rodzaju podłogi i kierunku desek.
+
+0.33.10
+- Lista pomieszczeń w Mapach odczytuje rodzaj podłogi i kierunek względem mapy.

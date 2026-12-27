@@ -1,0 +1,18 @@
+{
+  "python": "3.13",
+  "platform": "win_amd64",
+  "source": "venv/Lib/site-packages",
+  "packages": {
+    "requests": "2.34.2",
+    "urllib3": "2.8.0",
+    "charset-normalizer": "3.5.2",
+    "idna": "3.20",
+    "certifi": "2026.10.23",
+    "pycryptodome": "3.24.1",
+    "cryptography": "48.0.1",
+    "pyopenssl": "26.2.0",
+    "cffi": "2.1.1",
+    "pycparser": "3.12",
+    "paho-mqtt": "2.1.0"
+  }
+}

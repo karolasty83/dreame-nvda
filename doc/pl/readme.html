@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreame dla NVDA — podręcznik użytkownika</title>
+</head>
+<body>
+<h1>Dreame dla NVDA — podręcznik użytkownika</h1>
+<p>Dodatek pozwala sterować robotem z konta Dreame Home za pomocą klawiatury i NVDA.
+Możesz odczytać stan robota, przygotować sprzątanie, zarządzać harmonogramem i pomieszczeniami
+oraz zmieniać ustawienia robota i stacji. Autor dodatku — Karol Olejnik.</p>
+
+<nav aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ul>
+<li><a href="#start">Konfiguracja i pierwsze połączenie</a></li>
+<li><a href="#modele">Obsługiwane modele</a></li>
+<li><a href="#klawiatura">Klawiatura i skróty</a></li>
+<li><a href="#panel">Główne okno i stan robota</a></li>
+<li><a href="#kreator">Przygotowanie sprzątania</a></li>
+<li><a href="#harmonogram">Harmonogram zadań</a></li>
+<li><a href="#mapy">Mapy i właściwości podłogi</a></li>
+<li><a href="#historia">Historia i statystyki</a></li>
+<li><a href="#stacja">Stan stacji oraz pranie i suszenie mopów</a></li>
+<li><a href="#ustawienia">Ustawienia robota</a></li>
+<li><a href="#problemy">Rozwiązywanie problemów</a></li>
+<li><a href="#dane">Zapis danych i połączenie</a></li>
+</ul>
+</nav>
+
+<h2 id="start">Konfiguracja i pierwsze połączenie</h2>
+<ol>
+<li>Otwórz menu NVDA, wybierz Preferencje, Ustawienia, a następnie kategorię Dreame.</li>
+<li>Wpisz login i hasło do Dreame Home. Wybierz region konta, zwykle Europa.</li>
+<li>Zaznacz <strong>Zapamiętaj hasło zaszyfrowane przez Windows</strong>, aby dodatek mógł
+łączyć się z zapisanym kontem. Wybierz Zastosuj lub OK.</li>
+<li>W menu NVDA wybierz <strong>Narzędzia → Dreame</strong>.</li>
+<li>Poczekaj na komunikat o połączeniu. Przy jednym robocie dodatek wybierze go automatycznie.
+Przy kilku wybierz pozycję z listy Robot i naciśnij Wybierz robota.</li>
+</ol>
+<p>Przy każdym otwarciu głównego okna dodatek łączy się z kontem.
+Jeśli połączenie się nie uda, wybierz Ponów połączenie.
+Błędny login, hasło lub region popraw w kategorii Dreame ustawień NVDA.</p>
+
+<h2 id="modele">Obsługiwane modele</h2>
+<p>Dodatek obsługuje obecnie następujące roboty Dreame:</p>
+<ul>
+<li><strong>X40 Ultra i X40 Ultra Complete</strong> — model r2449k.</li>
+<li><strong>X40 Master</strong> — model r2465a.</li>
+<li><strong>L40 Ultra AE</strong> — model r2579a.</li>
+<li><strong>L10s Ultra</strong> — model r2228o.</li>
+</ul>
+<p>X40 Ultra, X40 Ultra Complete, X40 Master i L40 Ultra AE obsługują kreator sprzątania,
+CleanGenius, osobne parametry pomieszczeń, harmonogram, ustawienia robota i stacji oraz mapy
+z wyborem rodzaju i kierunku podłogi. X40 Master uwzględnia zasilanie stacji wodą z instalacji.</p>
+<p>L10s Ultra obsługuje kreator ze wspólnymi parametrami, harmonogram, wybrane ustawienia
+robota i stacji oraz mapy. Zmiana rodzaju podłogi wymaga oprogramowania robota co najmniej 1131.
+Szczegóły ograniczeń opisano poniżej.</p>
+<p><strong>Częściowo obsługiwane są także warianty L40 Ultra r2492a, r2492b i r2492j.</strong>
+Dostępne są dla nich ustawienia stacji, ręczne czyszczenie jej podstawy oraz rodzaj i kierunek
+podłogi w Mapach. Kreator sprzątania i zapis harmonogramu są dla tych wariantów niedostępne.</p>
+<p>Identyfikator modelu znajdziesz na liście robotów. Dostępność poszczególnych ustawień
+zależy także od odczytu danych i aktualnego stanu robota. Przy nieaktywnym polu sprawdź
+Informacje o ustawieniach lub ostatni komunikat.</p>
+<h3>Różnice w L10s Ultra</h3>
+<p>Dostępne są odkurzanie, mopowanie i oba jednocześnie, cztery poziomy ssania,
+trzy poziomy nawilżenia oraz 1–3 cykle. Przy mopowaniu można wybrać przejazd Standardowy
+lub Zagęszczony. CleanGenius, osobne parametry pomieszczeń, dodatkowe maksymalne ssanie,
+SideReach, MopExtend, ładowanie poza szczytem i ręczne czyszczenie podstawy są niedostępne.
+Przy suszeniu dodatek pokazuje ustawiony czas. Pozostały czas poda tylko przy dostępnym odczycie postępu.</p>
+
+<h2 id="klawiatura">Klawiatura i skróty</h2>
+<p>Skrót do otwierania Dreame można przypisać samodzielnie w oknie Zdarzenia wejścia NVDA, w kategorii Dreame.</p>
+<h3>Skróty w oknach dodatku</h3>
+<p>NVDA odczytuje nazwy pól i przycisków. Tab i Shift+Tab przechodzą między kontrolkami,
+strzałki zmieniają pozycję na liście, a Spacja zaznacza pola wyboru i uruchamia przyciski.
+Poniższe skróty działają w opisanych oknach.</p>
+<table>
+<caption>Skróty w głównym oknie</caption>
+<thead><tr><th scope="col">Skrót</th><th scope="col">Działanie</th></tr></thead>
+<tbody>
+<tr><td>Alt+O</td><td>Odczytaj stan i baterię.</td></tr>
+<tr><td>Alt+N</td><td>Rozpocznij lub wznów sprzątanie z bieżącymi ustawieniami robota.</td></tr>
+<tr><td>Alt+T</td><td>Wróć do stacji.</td></tr>
+<tr><td>Alt+J</td><td>Opróżnij pojemnik do worka w stacji.</td></tr>
+<tr><td>Ctrl+K</td><td>Otwórz kreator sprzątania.</td></tr>
+<tr><td>Alt+H</td><td>Otwórz harmonogram zadań.</td></tr>
+<tr><td>Ctrl+H</td><td>Otwórz historię sprzątania.</td></tr>
+<tr><td>Ctrl+S</td><td>Otwórz statystyki.</td></tr>
+<tr><td>Alt+M</td><td>Otwórz Mapy.</td></tr>
+<tr><td>Alt+D</td><td>Otwórz okno Stacja dokująca.</td></tr>
+<tr><td>Alt+U</td><td>Otwórz Ustawienia robota.</td></tr>
+<tr><td>Ctrl+L</td><td>Zlokalizuj robota dźwiękiem.</td></tr>
+<tr><td>Alt+K, Escape lub Alt+F4</td><td>Zamknij główne okno.</td></tr>
+</tbody>
+</table>
+<p>Aby wstrzymać sprzątanie, przejdź Tabulatorem do przycisku Wstrzymaj sprzątanie i naciśnij Spację.</p>
+<table>
+<caption>Skróty w oknach dodatkowych</caption>
+<thead><tr><th scope="col">Miejsce</th><th scope="col">Skrót</th><th scope="col">Działanie</th></tr></thead>
+<tbody>
+<tr><td>Mapy</td><td>F2</td><td>Zmień nazwę wybranego pomieszczenia. Skrót działa również z innych pól tego okna.</td></tr>
+<tr><td>Harmonogram</td><td>F2 lub Alt+E</td><td>Edytuj wybrane zadanie.</td></tr>
+<tr><td>Harmonogram</td><td>Delete</td><td>Usuń wybrane zadanie po potwierdzeniu.</td></tr>
+<tr><td>Kolejność sprzątania w kreatorze</td><td>Ctrl+strzałka w górę lub w dół</td><td>Przesuń pomieszczenie wcześniej lub później.</td></tr>
+<tr><td>Zakładki ustawień</td><td>Ctrl+Tab lub Ctrl+Shift+Tab</td><td>Przełącz zakładkę.</td></tr>
+<tr><td>Nagłówki zakładek ustawień</td><td>Strzałka w lewo lub w prawo</td><td>Zmień zakładkę i pozostaw fokus na jej nagłówku.</td></tr>
+<tr><td>Okna dodatkowe</td><td>Escape</td><td>Zamknij okno lub anuluj edycję, jeśli nie trwa zapis.</td></tr>
+</tbody>
+</table>
+<p>Po wykonaniu operacji fokus przechodzi do pola z wynikiem lub błędem, a kursor ustawia się
+na początku tekstu. Wynik można ponownie przeczytać poleceniami NVDA.</p>
+
+<h2 id="panel">Główne okno i stan robota</h2>
+<p>Na liście Robot wybierz urządzenie i użyj Wybierz robota. Oznaczenia online, offline
+oraz dostępność nieznana pochodzą z odczytu przy połączeniu z kontem.
+Aby odświeżyć te informacje, zamknij i ponownie otwórz główne okno.</p>
+<p>Odczytaj stan i baterię podaje bieżącą czynność, baterię i zgłoszone problemy.
+Podczas suszenia może też podać szacowany pozostały czas. Każde naciśnięcie Alt+O pobiera nowy odczyt.</p>
+<p>Rozpocznij lub wznów sprzątanie korzysta z bieżących ustawień robota.
+Do wyboru konkretnego trybu i pomieszczeń użyj kreatora. Wstrzymaj sprzątanie zatrzymuje zadanie,
+a Wróć do stacji odsyła robota do bazy. Opróżnij pojemnik do worka w stacji wymaga robota w stacji.
+Zlokalizuj robota powoduje zgłoszenie się dźwiękiem.</p>
+<p>Zamknięcie głównego okna kończy połączenie dodatku. Robot kontynuuje rozpoczęte zadanie.
+Zamknięcie okna Map, historii lub ustawień wraca do głównego okna.</p>
+
+<h2 id="kreator">Przygotowanie sprzątania</h2>
+<p>Otwórz kreator skrótem Ctrl+K. Przygotowanie zadania wymaga gotowego robota, bez aktywnego
+lub wstrzymanego zadania. Stan oczekiwania na ładowanie poza szczytem pozwala przygotować sprzątanie,
+jeśli pozostałe warunki gotowości są spełnione.</p>
+<ol>
+<li>Wybierz profil CleanGenius albo Własne ustawienia.</li>
+<li>Wybierz rodzaj sprzątania i dostępne parametry.</li>
+<li>Wybierz Cały dom lub Wybrane pomieszczenia. Przy wyborze pomieszczeń zaznacz je Spacją.</li>
+<li>Sprawdź podsumowanie i wybierz Rozpocznij sprzątanie.</li>
+</ol>
+<p>Przycisk Wstecz pozwala poprawić wcześniejsze wybory. Anuluj porzuca przygotowywany plan.
+Dopiero Rozpocznij sprzątanie zapisuje ustawienia, sprawdza ich odczyt i wysyła polecenie startu.</p>
+<h3>CleanGenius</h3>
+<p>Wybierz sprzątanie rutynowe lub dokładne oraz odkurzanie z mopowaniem jednocześnie albo
+najpierw odkurzanie, potem mopowanie. CleanGenius obsługuje cały dom i wybrane pomieszczenia.
+Ssanie, nawilżenie, cykle i przejazd dobiera robot. Profil pojawia się przy poprawnym odczycie jego obsługi.</p>
+<h3>Własne ustawienia wspólne</h3>
+<ul>
+<li><strong>Rodzaj sprzątania</strong> — odkurzanie, mopowanie, oba jednocześnie lub najpierw
+odkurzanie, potem mopowanie, zależnie od modelu.</li>
+<li><strong>Siła ssania</strong> — Cichy, Standardowy, Silny lub Turbo.
+Dodatkowe Maksymalne ssanie jest dostępne przy samym odkurzaniu i przy odkurzaniu przed mopowaniem.
+Po jego zaznaczeniu zwykła lista ssania jest nieaktywna.</li>
+<li><strong>Nawilżenie mopów</strong> — suwak 1–32 albo trzy poziomy w L10s Ultra.
+Strzałkami zmieniasz wartość, którą NVDA odczytuje wraz z zakresem. Przy samym odkurzaniu pole jest nieaktywne.</li>
+<li><strong>Liczba cykli</strong> — 1, 2 lub 3 powtórzenia sprzątania pomieszczenia.
+Dostępność wyboru wymaga odczytu zapisanej mapy.</li>
+<li><strong>Rodzaj przejazdu</strong> — w obsługiwanych X40/L40 szybki lub standardowy przy odkurzaniu
+oraz odkurzaniu z mopowaniem. Przy mopowaniu i odkurzaniu przed mopowaniem dostępne są też
+intensywny i głęboki. L10s Ultra udostępnia własne warianty przejazdu opisane w sekcji modeli.</li>
+</ul>
+<p>Wybrane parametry wspólne dotyczą wszystkich pomieszczeń objętych zadaniem.
+Poziomy nawilżenia opisują ustawienia robota. Przy zmianie rodzaju sprzątania sprawdź ponownie
+listę przejazdów i podsumowanie.</p>
+<h3>Pomieszczenia i kolejność</h3>
+<p>Tab przechodzi między polami pomieszczeń, a Spacja zaznacza lub odznacza.
+Kolejność zaznaczania ustala trasę i pojawia się jako numer przy nazwie. Ponowne zaznaczenie
+odznaczonego pomieszczenia dodaje je na końcu. Na liście Kolejność sprzątania możesz użyć
+Przesuń wcześniej, Przesuń później albo Ctrl+strzałka w górę i Ctrl+strzałka w dół.</p>
+<p>Przy Całym domu dodatek korzysta z zapisanej kolejności mapy.
+Jeżeli pomieszczeń nie uda się pobrać, dostępne może pozostać sprzątanie całego domu.</p>
+<h3>Osobne parametry pomieszczeń</h3>
+<p>W profilu Własne ustawienia wybierz Osobne dla pomieszczeń. Zaznacz pokoje albo cały dom,
+a następnie na liście Ustawienia poszczególnych pomieszczeń wybierz pokój i przycisk Ustawienia pomieszczenia.</p>
+<p>Edytor pokazuje zapisany rodzaj sprzątania, ssanie, nawilżenie, cykle i przejazd.
+OK zatwierdza ustawienia w planie i wraca do kreatora. Możesz kolejno przygotować każdy pokój.
+Na końcu podsumowanie pokazuje wszystkie osobne parametry.</p>
+<p>Ten tryb jest dostępny dla obsługiwanych X40, X40 Master i L40 Ultra AE.
+Dodatkowe maksymalne ssanie i tryb najpierw odkurzanie, potem mopowanie wybierzesz w ustawieniach wspólnych.
+Zapisane parametry pomieszczeń pozostają w robocie po zadaniu, również do użycia w Dreame Home.</p>
+<p>Gdy zapis części parametrów się nie powiedzie, start jest blokowany, ale część zmian mogła już trafić
+do robota. Odczytaj ustawienia ponownie przed kolejną próbą.</p>
+
+<h2 id="harmonogram">Harmonogram zadań</h2>
+<p>Otwórz Harmonogram zadań skrótem Alt+H. Lista pokazuje także zadania utworzone w Dreame Home,
+z godziną, stanem, powtarzaniem i obszarem. Godziny odnoszą się do strefy czasowej robota.</p>
+<h3>Dodawanie zadania</h3>
+<ol>
+<li>Wybierz Dodaj zadanie.</li>
+<li>Ustaw godzinę i minutę strzałkami na osobnych listach. Godzina 00:00 oznacza północ.</li>
+<li>Pozostaw Zadanie włączone lub odznacz je, aby przygotować zadanie wyłączone.</li>
+<li>Wybierz Jednorazowo albo Co tydzień w wybrane dni i zaznacz dni tygodnia.</li>
+<li>Wybierz profil, cały dom lub pomieszczenia oraz parametry sprzątania.
+Wybierając pokoje Spacją, ustalasz też ich kolejność.</li>
+<li>Wybierz Zapisz zadanie i poczekaj na potwierdzenie odczytem.</li>
+</ol>
+<p>CleanGenius dobiera parametry automatycznie. Profil niestandardowy pozwala wybrać ssanie,
+nawilżenie i 1–3 cykle. Przejazd wybierzesz dla całego domu. Dla wybranych pomieszczeń
+parametry są wspólne, a dostępne rodzaje sprzątania obejmują odkurzanie, mopowanie i oba razem.
+Wpis jednorazowy pozwala ustawić godzinę bez osobnego wyboru daty.</p>
+<p>Harmonogram działa w robocie także po zamknięciu okna i wyłączeniu komputera.
+Zapis zadania uruchamia je o zaplanowanym czasie.</p>
+<h3>Edycja, włączanie i usuwanie</h3>
+<p>Wybierz zadanie strzałkami. Tab przechodzi do pola Zadanie włączone, a dalej do przycisków
+Edytuj zadanie, Usuń zadanie i Dodaj zadanie.</p>
+<ul>
+<li>Spacja w polu Zadanie włączone od razu zapisuje zmianę stanu.</li>
+<li>F2 lub Edytuj zadanie otwiera formularz z zapisanymi parametrami. Zapis zachowuje identyfikator zadania.</li>
+<li>Delete lub Usuń zadanie otwiera pytanie o potwierdzenie usunięcia.</li>
+<li>Odśwież listę pobiera aktualny harmonogram.</li>
+</ul>
+<p>Edycja wymaga rozpoznanego formatu zadania i właściwej aktywnej mapy.
+Zadania oparte na skrótach lub z różnymi parametrami poszczególnych pokoi mogą mieć edycję niedostępną.
+Po niepotwierdzonym zapisie odśwież listę przed ponownym dodaniem zadania.</p>
+
+<h2 id="mapy">Mapy i właściwości podłogi</h2>
+<p>Naciśnij Alt+M. Strzałkami przeglądasz pomieszczenia aktywnej mapy.
+NVDA czyta nazwę, rodzaj podłogi i dostępny kierunek, np. „Korytarz, rodzaj podłogi — drewno / panele,
+kierunek względem mapy — poziomo”. Dane są pobierane przy otwieraniu okna.
+Odśwież listę pobiera je ponownie.</p>
+<h3>Zmiana nazwy</h3>
+<p>Wybierz pomieszczenie i naciśnij F2 albo Zmień nazwę. Pole edycji zawiera obecną nazwę.
+Wpisz nową i zatwierdź Enterem. Po zapisie fokus wraca do tego samego pomieszczenia.
+Nazwa jest zapisywana w robocie i pojawia się także w Dreame Home.</p>
+<h3>Rodzaj podłogi i kierunek desek</h3>
+<ol>
+<li>Wybierz pomieszczenie i przycisk Właściwości podłogi.</li>
+<li>Odczytaj obecny wybór albo ustaw Nie określono, Drewno / panele lub Płytki.</li>
+<li>Dla drewna i paneli wybierz Poziomo lub Pionowo, jeśli robot obsługuje kierunek.</li>
+<li>Naciśnij Zapisz i poczekaj na potwierdzenie. Lista pomieszczeń odświeży się automatycznie.</li>
+</ol>
+<p>Kierunek opisuje ułożenie desek względem mapy, z uwzględnieniem jej obrotu.
+Aby robot sprzątał wzdłuż tego kierunku, włącz osobno Czyszczenie wzdłuż kierunku podłogi
+w Ustawieniach robota, w kategorii Ustawienia czyszczenia podłogi.</p>
+<p>Odczytaj ponownie w edytorze przywraca wartości z mapy. Anuluj porzuca edycję.
+Lista rodzajów podłogi udostępnia trzy wymienione opcje. Odczytany dywan może być opisany,
+ale wybór dywanów jako materiału pomieszczenia pozostaje niedostępny.</p>
+
+<h2 id="historia">Historia i statystyki</h2>
+<p><strong>Historia sprzątania</strong>, otwierana przez Ctrl+H, pokazuje do 30 ostatnich wpisów,
+od najnowszego. Lista zawiera datę, rodzaj sprzątania, powierzchnię i dostępne pomieszczenia.
+Tab przechodzi do szczegółów z wynikiem i czasem trwania. Odśwież listę pobiera wpisy ponownie.</p>
+<p>Nazwy pokoi pochodzą z mapy powiązanej z historycznym zadaniem, więc mogą różnić się od obecnych.
+Przy braku danych pojawia się odpowiedni komunikat. „Rodzaj sprzątania nieustalony” oznacza brak
+pewnego odczytu trybu. Przerwane zadanie mogło objąć tylko część wybranych pomieszczeń.</p>
+<p><strong>Statystyki</strong>, otwierane przez Ctrl+S, podają łączną posprzątaną powierzchnię,
+liczbę cykli, całkowity czas i datę pierwszego sprzątania. Pole jest tylko do odczytu.
+OK lub Escape wraca do głównego okna. Powierzchnia sumuje kolejne sprzątania tych samych miejsc.
+Liczba cykli w statystykach oznacza licznik sprzątań robota.</p>
+
+<h2 id="stacja">Stan stacji oraz pranie i suszenie mopów</h2>
+<p>Alt+D otwiera okno Stacja dokująca. Raport pokazuje czynność stacji, stan zbiorników,
+detergentu i worka. Odśwież stan pobiera nowy odczyt, którego godzina pojawia się w raporcie.</p>
+<p>„Zbiornik zamontowany; brak zgłoszenia niskiego poziomu” potwierdza wykrycie zbiornika
+i brak alarmu w danym odczycie. Przy pustym zbiorniku wskazanie może wracać do takiego stanu,
+więc nie pozwala ocenić zapasu wody. Robot nie podaje ilości w litrach ani procentach.
+„Zbiornik wyjęty lub pełny” przy brudnej wodzie obejmuje oba przypadki.</p>
+<p>W X40 Master czysta woda jest opisana jako Zasilanie z instalacji.
+Inny model może pokazać taki opis po zgłoszeniu automatycznego uzupełniania wody.
+Ewentualne ostrzeżenia nadal są wyświetlane. Zapas detergentu jest szacunkiem robota,
+jeżeli zwraca on wartość liczbową.</p>
+<ul>
+<li><strong>Pranie mopów</strong> rozpoczyna pranie lub wznawia wstrzymane pranie.
+Robot poza stacją może do niej wrócić. Wymagane są odpowiedni stan wody i zakończone zadanie.</li>
+<li><strong>Suszenie mopów</strong> wymaga robota w stacji i zakończonego zadania.</li>
+<li><strong>Zatrzymaj suszenie mopów</strong> kończy suszenie.</li>
+</ul>
+<p>Alt+O w głównym oknie podczas suszenia może podać szacowany czas pozostały do końca.
+Wynik jest aktualizowany przy odczycie. Brak danych o postępie lub tryb inteligentny/cichy
+może uniemożliwić oszacowanie. L10s Ultra może podawać tylko ustawiony czas.</p>
+
+<h2 id="ustawienia">Ustawienia robota</h2>
+<p>Otwórz Ustawienia robota przez Alt+U. Strzałkami wybierasz kategorię, a Tab przechodzi
+na jej pola lub nagłówki zakładek. Shift+Tab z pierwszego pola wraca do kategorii albo zakładek.
+Strzałki na nagłówkach zmieniają zakładkę, a kolejny Tab wchodzi do jej ustawień.</p>
+<ul>
+<li><strong>Zastosuj</strong> zapisuje zmiany i pozostawia okno otwarte.</li>
+<li><strong>OK</strong> zapisuje zmiany i zamyka okno po potwierdzeniu.</li>
+<li><strong>Anuluj</strong> porzuca niezapisane zmiany.</li>
+<li><strong>Odczytaj ponownie</strong> pobiera wartości z robota i porzuca niezapisane zmiany formularza.</li>
+</ul>
+<p>Zastosuj i OK obejmują zmiany ze wszystkich kategorii. Przyciski wykonujące czynności,
+np. reset licznika lub czyszczenie podstawy, działają od razu. Ich wynik pozostaje po zamknięciu okna.
+Przy błędzie część ustawień mogła już zostać zapisana. Odczytaj je ponownie.</p>
+<h3>Stacja dokująca</h3>
+<ul>
+<li><strong>Opróżnianie</strong> — automatyczne opróżnianie. Dostępne warianty zależą od modelu.</li>
+<li><strong>Pranie mopów</strong> — autopranie, częstotliwość powrotów według powierzchni, czasu albo pomieszczeń,
+tryb i temperatura prania, detergent oraz ponowne pranie dla CleanGenius.</li>
+<li><strong>Suszenie</strong> — automatyczne suszenie i czas 2, 3 lub 4 godziny, zgodnie z odczytem modelu.</li>
+<li><strong>Konserwacja</strong> — ręczne czyszczenie podstawy stacji.</li>
+</ul>
+<p>Przy progu powrotu pole pokazuje dozwolony zakres. Zależy on od modelu i nawilżenia.
+L10s Ultra udostępnia powrót według powierzchni albo po każdym pomieszczeniu.
+Inteligentne pranie może blokować ręczny wybór trybu i temperatury, a wyłączone autopranie
+blokuje jego parametry. Czas suszenia wymaga włączonego automatycznego suszenia i odpowiedniego trybu stacji.</p>
+<h4>Ręczne czyszczenie podstawy</h4>
+<ol>
+<li>Przy robocie gotowym w stacji otwórz zakładkę Konserwacja i wybierz Rozpocznij czyszczenie podstawy.</li>
+<li>Poczekaj, aż robot wyjedzie i zatrzyma się. W X40 wyjmij płytę myjącą i zaczekaj na napełnienie
+podstawy wodą. Oczyść podstawę ręcznie. Stacja po chwili odpompuje wodę.</li>
+<li>Wytrzyj podstawę i włóż oczyszczoną płytę. Wybierz Zakończ i wróć do stacji.</li>
+<li>Odśwież stan podstawy pozwala sprawdzić gotowość i postęp.</li>
+</ol>
+<p>W L10s Ultra ten tryb jest niedostępny. Przyciski konserwacji zachowują niezapisane ustawienia formularza.</p>
+<h3>Ustawienia sprzątania dywanów</h3>
+<p>Wybierz sposób traktowania dywanów i odczytaj jego opis. Zależnie od modelu można unikać dywanów,
+dostosować do nich czyszczenie, zdejmować mopy, odkurzać i mopować dywan lub matę albo ignorować dywany.
+Dostępne pola obejmują pierwszeństwo dywanów, zwiększanie ssania, intensywne czyszczenie i obrót szczotki bocznej.</p>
+<p>Zdejmowanie mopów wymaga automatycznego montowania i zdejmowania nakładek.
+Przy unikaniu lub ignorowaniu dywanów część opcji pozostaje niedostępna.</p>
+<h3>Ustawienia czyszczenia podłogi</h3>
+<p>Znajdziesz tu tryb unikania zderzeń, ponowne czyszczenie zabrudzonych miejsc w CleanGenius,
+automatyczną obsługę nakładek mopujących, czyszczenie wzdłuż kierunku podłogi i rozpoznawanie plam.
+Kierunek wymaga odpowiednich oznaczeń w Mapach. Rozpoznawanie plam wymaga nadrzędnego wykrywania przeszkód AI.</p>
+<h3>Ustawienia MopExtend kierowanego AI</h3>
+<p>SideReach steruje automatycznym wysuwaniem szczotki bocznej, a MopExtend wysuwaniem mopa.
+Wybierz częstotliwość i przeczytaj opis pod listą. Rozszerzone czyszczenie szczelin i Mopowanie pod meblami
+wymagają włączonego MopExtend. Ustawienia dotyczą zachowania podczas przyszłego sprzątania.</p>
+<h3>Język i głośność</h3>
+<p>Odczytasz język komunikatów i ustawisz głośność suwakiem od 0 do 100 procent.
+Po Zastosuj lub OK dodatek zapisuje głośność i odtwarza próbkę. Gdy głośność została zapisana,
+ale próbka się nie udała, pojawi się osobny komunikat. Wybór innego pakietu głosowego jest niedostępny.</p>
+<h3>Więcej funkcji</h3>
+<ul>
+<li><strong>Nie przeszkadzać</strong> — godziny początku i końca oraz dostępne ograniczenia wznowienia,
+opróżniania i głośności. Podaj czas jako HH:MM. Przedział może przechodzić przez północ.
+Jeśli robot ma kilka przedziałów, formularz edytuje pierwszy.</li>
+<li><strong>Ładowanie</strong> — ładowanie poza szczytem i godziny jego okna, zgodnie z wybraną taryfą.</li>
+<li><strong>Pozostałe ustawienia</strong> — automatyczne wznowienie po doładowaniu i zabezpieczenie przed dziećmi.</li>
+<li><strong>Konserwacja</strong> — lokalizowanie robota oraz Opróżnij zbiornik wody robota.
+Opróżnianie wymaga robota gotowego w stacji i potwierdzenia w pytaniu. Po wysłaniu polecenia
+zaczekaj na zakończenie, a przed kolejnym użyciem odczytaj stan ponownie.</li>
+</ul>
+<h3>Użycie akcesoriów</h3>
+<p>Strzałkami wybierz filtr, szczotkę boczną, szczotkę główną lub czujniki.
+Lista pokazuje pozostały procent i dostępny czas pracy do obsługi. Czas dotyczy pracy robota.</p>
+<p>Po konserwacji lub wymianie części przejdź Tabulatorem do Zresetuj.
+Sprawdź nazwę akcesorium i potwierdź operację. Resetuje się wyłącznie jego licznik.
+Po potwierdzeniu odczytem pojawi się 100 procent. Przy aktywnym zadaniu, błędzie lub brakującym
+odczycie gotowości reset pozostaje niedostępny.</p>
+
+<h2 id="problemy">Rozwiązywanie problemów</h2>
+<dl>
+<dt>Dodatek nie łączy się z kontem</dt>
+<dd>Sprawdź internet, login, zapisane hasło i region w ustawieniach NVDA, w kategorii Dreame.
+Zapisz je przez Zastosuj lub OK i użyj Ponów połączenie.</dd>
+<dt>Robot jest offline albo nie odpowiada</dt>
+<dd>Sprawdź zasilanie i sieć robota. Otwórz główne okno ponownie, aby odświeżyć listę dostępności.</dd>
+<dt>Ustawienie lub przycisk jest nieaktywny</dt>
+<dd>Odczytaj komunikat i informacje o ustawieniach. Zakończ aktywne zadanie lub czynność stacji,
+jeżeli tego wymaga opcja. Użyj Odczytaj ponownie. Dostępność zależy również od modelu.</dd>
+<dt>Nie potwierdzono polecenia lub zapisu</dt>
+<dd>Odśwież stan albo listę przed ponowną próbą. Polecenie mogło zostać wykonane mimo braku potwierdzenia.</dd>
+<dt>Mapa lub ustawienia zmieniły się poza dodatkiem</dt>
+<dd>Zamknij edytor lub kreator i otwórz go ponownie. Sprawdź aktualnie wybraną mapę i pokoje.</dd>
+<dt>Brak odczytu pozostałego czasu suszenia</dt>
+<dd>Robot może udostępniać tylko ustawiony czas albo używać trybu, dla którego brak danych do oszacowania.</dd>
+<dt>Brak informacji o ilości wody</dt>
+<dd>Raport pokazuje stany i alarmy udostępnione przez stację. Brak alarmu w odczycie nie potwierdza zapasu wody.</dd>
+</dl>
+
+<h2 id="dane">Zapis danych i połączenie</h2>
+<p>Dane konta znajdują się w <code>%APPDATA%\nvda\addons\dreame_config.json</code>.
+W przenośnym NVDA plik leży w katalogu addons jego konfiguracji.
+Jest przechowywany obok folderów dodatków, więc aktualizacja dodatku zachowuje zapisane dane.</p>
+<p>Hasło i token odświeżania są szyfrowane przez Windows dla bieżącego użytkownika.
+Po przeniesieniu konfiguracji na inny komputer może być konieczne ponowne wpisanie hasła.
+Token jest zapisywany po udanym połączeniu i używany przy następnych logowaniach.
+Zmiana konta, regionu lub hasła usuwa poprzedni zapis tokena. Zachowaj istniejący plik konfiguracji podczas aktualizacji.</p>
+<p><code>dreame_login_diagnostic.json</code> obok konfiguracji zawiera ostatni wynik logowania,
+czas oraz porównanie tokena. Jest nadpisywany, a jego raport nie ujawnia hasła ani tokena.</p>
+<p>Otwarcie głównego okna i ponowienie połączenia mogą wymagać logowania lub odświeżenia tokena.
+Kolejne operacje korzystają z bieżącej sesji. Odczyty odświeżasz odpowiednimi przyciskami.
+Zamknięcie głównego okna kończy połączenie, a harmonogram i rozpoczęte zadania pozostają w robocie.</p>
+<p>Dodatek korzysta z nieoficjalnej integracji z chmurą Dreame. Komunikacja bazuje na
+<a href="https://github.com/Tasshack/dreame-vacuum">Dreame Vacuum autorstwa Tasshacka</a>.</p>
+</body>
+</html>
